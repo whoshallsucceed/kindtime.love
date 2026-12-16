@@ -193,6 +193,7 @@ const translations = {
     '.support-recurring strong': 'Support regularly', '.support-recurring small': 'Recurring support with Liberapay',
     '.support-once strong': 'Make a one-time contribution', '.support-once small': 'Leave a tip with Ko-fi',
     '.support-note': 'These contributions support my independent work; they are not charitable donations and aren’t tax-deductible.',
+    '#resource-link': 'Explore <a href="https://antispecis.me" target="_blank" rel="noopener noreferrer">antispecis.me</a>, a French-language website with resources to learn, read, study, and train on antispeciesism and related topics.',
     '.footer > span:first-child': 'Made with care for every kind of creature.',
     '.footer-right': 'A tiny project for a kinder world ♡',
     '.font-credit': 'We use inclusive, accessible typefaces like <a href="https://luciole-vision.com/en/index.html" target="_blank" rel="noopener noreferrer">Luciole</a> out of kindness and respect for everyone. Created by Laurent Bourcellier &amp; Jonathan Perez.',
@@ -225,6 +226,7 @@ const translations = {
     '.support-recurring strong': 'Soutenir régulièrement', '.support-recurring small': 'Soutien récurrent avec Liberapay',
     '.support-once strong': 'Faire un don ponctuel', '.support-once small': 'Offrir un pourboire avec Ko-fi',
     '.support-note': 'Ces contributions soutiennent mon travail indépendant ; ce ne sont pas des dons à une œuvre caritative et elles ne sont pas déductibles des impôts.',
+    '#resource-link': 'Découvrez <a href="https://antispecis.me" target="_blank" rel="noopener noreferrer">antispecis.me</a>, un site francophone proposant des ressources pour se former, s’informer, apprendre, lire et approfondir l’antispécisme et les sujets associés.',
     '.footer > span:first-child': 'Créé avec soin pour tous les êtres vivants.',
     '.footer-right': 'Un petit projet pour un monde plus doux ♡',
     '.font-credit': 'Par bienveillance et respect pour toutes et tous, nous choisissons des polices inclusives et accessibles comme <a href="https://luciole-vision.com/fr/index.html" target="_blank" rel="noopener noreferrer">Luciole</a>, créée par Laurent Bourcellier et Jonathan Perez.',
@@ -250,7 +252,7 @@ function applyLanguage() {
     else if (selector === 'meta[name="description"]') element.content = text;
     else if (selector === '#brand-link' || selector === '#dialog-close') element.setAttribute('aria-label', text);
     else if (selector === '#time-card') element.setAttribute('aria-label', text);
-    else if (selector === '.font-credit') element.innerHTML = text;
+    else if (selector === '.font-credit' || selector === '#resource-link') element.innerHTML = text;
     else if (selector === '.brand' || selector === '#page-title' || selector === '.explainer p') {
       if (selector === '.brand') element.lastElementChild.textContent = text.replace(/^✳\s*/, '');
       else element.innerHTML = text;

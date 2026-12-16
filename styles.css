@@ -117,6 +117,9 @@ h1 span { color: #738454; }
 .support-link small { color: #929488; font-size: 9px; }
 .support-arrow { margin-left: auto; color: #84906f; font-size: 13px; }
 .support-note { grid-column: 1 / -1; margin: -15px 0 0; color: #a0a196; font-size: 9px; }
+.resource-link { margin: 4px 0 18px; color: #85887d; font-size: 11px; line-height: 1.7; }
+.resource-link a { color: #596d45; font-weight: 700; text-underline-offset: 2px; }
+.resource-link a:hover { color: var(--green-dark); }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; margin-top: 0; padding: 18px 0 22px; border-top: 1px solid rgba(56, 68, 52, .07); color: #999b90; font-size: 9px; }
 .font-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .font-credit a:hover { color: var(--green-dark); }
