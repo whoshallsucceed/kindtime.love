@@ -36,16 +36,6 @@ const animalWords = [
   { singular: 'Octopus', plural: 'Octopuses', emoji: '🐙' },
   { singular: 'Otter', plural: 'Otters', emoji: '🦦' },
   { singular: 'Owl', plural: 'Owls', emoji: '🦉' },
-  { singular: 'Panda', plural: 'Pandas', emoji: '🐼' },
-  { singular: 'Penguin', plural: 'Penguins', emoji: '🐧' },
-  { singular: 'Pig', plural: 'Pigs', emoji: '🐷' },
-  { singular: 'Pigeon', plural: 'Pigeons', emoji: '🕊️' },
-  { singular: 'Rabbit', plural: 'Rabbits', emoji: '🐇' },
-  { singular: 'Seal', plural: 'Seals', emoji: '🦭' },
-  { singular: 'Sloth', plural: 'Sloths', emoji: '🦥' },
-  { singular: 'Spider', plural: 'Spiders', emoji: '🕷️' },
-  { singular: 'Turtle', plural: 'Turtles', emoji: '🐢' },
-  { singular: 'Whale', plural: 'Whales', emoji: '🐋' },
 ];
 
 const word = (text) => ({ text });
@@ -124,15 +114,17 @@ function randomItem(items) {
 }
 
 function generatePhrase(code) {
-  const validPatterns = phrasePatterns.map((pattern) => {
-    const slots = pattern.slots.map((bank, index) => bank.filter((item) => item.text[0].toUpperCase() === code[index]));
-    return slots.every((slot) => slot.length > 0) ? { ...pattern, slots } : null;
-  }).filter(Boolean);
-
-  if (validPatterns.length === 0) return undefined;
-
-  const pattern = randomItem(validPatterns);
-  const selectedWords = pattern.slots.map(randomItem);
+  const candidates = phrasePatterns.map((pattern) => {
+    const matchingSlots = pattern.slots.map((bank, index) => bank.filter((item) => item.text[0].toUpperCase() === code[index]));
+    const matchCount = matchingSlots.filter((slot) => slot.length > 0).length;
+    return { ...pattern, matchingSlots, matchCount };
+  });
+  const bestMatchCount = Math.max(...candidates.map((pattern) => pattern.matchCount));
+  const bestPatterns = candidates.filter((pattern) => pattern.matchCount === bestMatchCount);
+  const pattern = randomItem(bestPatterns);
+  const selectedWords = pattern.slots.map((bank, index) => randomItem(pattern.matchingSlots[index].length
+    ? pattern.matchingSlots[index]
+    : bank));
   const animal = selectedWords.find((item) => item.animal);
   const phrase = selectedWords.map((item) => item.text).join(' ') + pattern.punctuation;
 
@@ -140,7 +132,7 @@ function generatePhrase(code) {
     phrase,
     animal: animal?.animal || 'Kindness',
     emoji: animal?.emoji || '💚',
-    note: animal ? `A little kindness for ${animal.toLowerCase()} and every creature.` : 'A little kindness can make a world of difference.',
+    note: animal ? `A little kindness for ${animal.animal.toLowerCase()} and every creature.` : 'A little kindness can make a world of difference.',
   };
 }
 
