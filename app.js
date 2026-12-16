@@ -169,7 +169,7 @@ let currentCode = '';
 let lastMinute = '';
 const savedLanguage = localStorage.getItem('kind-time-language');
 const hostname = window.location.hostname.toLowerCase();
-const isFrenchDomain = hostname.endsWith('.fr');
+const isFrenchDomain = hostname === 'minutedouce.org' || hostname === 'www.minutedouce.org';
 const isEnglishDomain = hostname === 'kindtime.love' || hostname.endsWith('.kindtime.love');
 const browserLanguage = (navigator.languages?.length ? navigator.languages : [navigator.language])
   .map((locale) => locale?.slice(0, 2).toLowerCase())
