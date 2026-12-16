@@ -167,7 +167,16 @@ const elements = {
 
 let currentCode = '';
 let lastMinute = '';
-let language = localStorage.getItem('kind-time-language') === 'fr' ? 'fr' : 'en';
+const savedLanguage = localStorage.getItem('kind-time-language');
+const hostname = window.location.hostname.toLowerCase();
+const isFrenchDomain = hostname.endsWith('.fr');
+const isEnglishDomain = hostname === 'kindtime.love' || hostname.endsWith('.kindtime.love');
+const browserLanguage = (navigator.languages?.length ? navigator.languages : [navigator.language])
+  .map((locale) => locale?.slice(0, 2).toLowerCase())
+  .find((locale) => locale === 'fr' || locale === 'en');
+let language = savedLanguage === 'fr' || savedLanguage === 'en'
+  ? savedLanguage
+  : (browserLanguage || (isFrenchDomain ? 'fr' : isEnglishDomain ? 'en' : 'en'));
 
 const translations = {
   en: {
