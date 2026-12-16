@@ -270,7 +270,8 @@ const translations = {
     '.support-recurring strong': 'Support regularly', '.support-recurring small': 'Recurring support with Liberapay',
     '.support-once strong': 'Make a one-time contribution', '.support-once small': 'Leave a tip with Ko-fi',
     '.support-note': 'These contributions support my independent work; they are not charitable donations and aren’t tax-deductible.',
-    '#resource-link': 'Explore <a href="https://antispecis.me" target="_blank" rel="noopener noreferrer">antispecis.me</a>, a French-language website with resources to learn, read, study, and train on antispeciesism and related topics.',
+    '#resource-link': 'Explore <a href="https://antispecis.me" target="_blank" rel="noopener noreferrer" data-goatcounter-click="antispecis-resource">antispecis.me</a>, a French-language website with resources to learn, read, study, and train on antispeciesism and related topics.',
+    '#analytics-note': 'Analytics notice: This site uses self-hosted GoatCounter to count visits and selected interactions (language changes, phrase copies, opening the suggestion form, and clicks to antispecis.me). Form text and email addresses are not sent to analytics.',
     '.footer > span:first-child': 'Made with care for every kind of creature.',
     '.footer-right': 'A tiny project for a kinder world ♡',
     '.font-credit': 'We use inclusive, accessible typefaces like <a href="https://luciole-vision.com/en/index.html" target="_blank" rel="noopener noreferrer">Luciole</a> out of kindness and respect for everyone. Created by Laurent Bourcellier &amp; Jonathan Perez.',
@@ -303,7 +304,8 @@ const translations = {
     '.support-recurring strong': 'Soutenir régulièrement', '.support-recurring small': 'Soutien récurrent avec Liberapay',
     '.support-once strong': 'Faire un don ponctuel', '.support-once small': 'Offrir un pourboire avec Ko-fi',
     '.support-note': 'Ces contributions soutiennent mon travail indépendant ; ce ne sont pas des dons à une œuvre caritative et elles ne sont pas déductibles des impôts.',
-    '#resource-link': 'Découvrez <a href="https://antispecis.me" target="_blank" rel="noopener noreferrer">antispecis.me</a>, un site francophone proposant des ressources pour se former, s’informer, apprendre, lire et approfondir l’antispécisme et les sujets associés.',
+    '#resource-link': 'Découvrez <a href="https://antispecis.me" target="_blank" rel="noopener noreferrer" data-goatcounter-click="antispecis-resource">antispecis.me</a>, un site francophone proposant des ressources pour se former, s’informer, apprendre, lire et approfondir l’antispécisme et les sujets associés.',
+    '#analytics-note': 'Information sur les statistiques : ce site utilise GoatCounter, auto-hébergé, pour compter les visites et certaines interactions (changement de langue, copie d’une phrase, ouverture du formulaire de suggestion et clic vers antispecis.me). Le texte saisi et les adresses e-mail ne sont pas transmis aux statistiques.',
     '.footer > span:first-child': 'Créé avec soin pour tous les êtres vivants.',
     '.footer-right': 'Un petit projet pour un monde plus doux ♡',
     '.font-credit': 'Par bienveillance et respect pour toutes et tous, nous choisissons des polices inclusives et accessibles comme <a href="https://luciole-vision.com/fr/index.html" target="_blank" rel="noopener noreferrer">Luciole</a>, créée par Laurent Bourcellier et Jonathan Perez.',
@@ -349,6 +351,7 @@ function applyLanguage() {
 document.querySelector('#language-button').addEventListener('click', () => {
   language = language === 'en' ? 'fr' : 'en';
   localStorage.setItem('kind-time-language', language);
+  window.goatcounter?.count?.({ path: `event/language-${language}`, title: `Language changed to ${language}`, event: true });
   applyLanguage();
 });
 let suggestionOpenedAt = 0;
@@ -408,6 +411,7 @@ function showToast(message) {
 }
 
 document.querySelector('#share-button').addEventListener('click', async () => {
+  window.goatcounter?.count?.({ path: 'event/copy-phrase', title: 'Copied phrase', event: true });
   const text = `${elements.phrase.textContent} — ${elements.clock.textContent} (${elements.code.textContent}), Kind Time`;
   try {
     await navigator.clipboard.writeText(text);
@@ -431,7 +435,10 @@ function openSuggestionDialog() {
   elements.phraseInput.focus();
 }
 
-document.querySelector('#suggest-button').addEventListener('click', openSuggestionDialog);
+document.querySelector('#suggest-button').addEventListener('click', () => {
+  window.goatcounter?.count?.({ path: 'event/suggest-phrase', title: 'Opened phrase suggestion', event: true });
+  openSuggestionDialog();
+});
 document.querySelector('#dialog-close').addEventListener('click', () => elements.dialog.close());
 document.querySelector('#cancel-button').addEventListener('click', () => elements.dialog.close());
 elements.dialog.addEventListener('click', (event) => {
