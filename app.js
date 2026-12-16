@@ -109,15 +109,89 @@ const phrasePatterns = [
   },
 ];
 
+const frenchAnimals = {
+  Alpaca: ['alpaga', 'alpagas', false], Ant: ['fourmi', 'fourmis', true], Bear: ['ours', 'ours', false],
+  Bat: ['chauve-souris', 'chauves-souris', true], Bee: ['abeille', 'abeilles', true], Bird: ['oiseau', 'oiseaux', false],
+  Butterfly: ['papillon', 'papillons', false], Camel: ['chameau', 'chameaux', false], Cat: ['chat', 'chats', false],
+  Chicken: ['poulet', 'poulets', false], Cow: ['vache', 'vaches', true], Crab: ['crabe', 'crabes', false],
+  Crow: ['corbeau', 'corbeaux', false], Deer: ['cerf', 'cerfs', false], Dolphin: ['dauphin', 'dauphins', false],
+  Dog: ['chien', 'chiens', false], Duck: ['canard', 'canards', false], Eagle: ['aigle', 'aigles', false],
+  Elephant: ['éléphant', 'éléphants', false], Emu: ['émeu', 'émeus', false], Fish: ['poisson', 'poissons', false],
+  Fox: ['renard', 'renards', false], Frog: ['grenouille', 'grenouilles', true], Goose: ['oie', 'oies', true],
+  Giraffe: ['girafe', 'girafes', true], Goat: ['chèvre', 'chèvres', true], Hamster: ['hamster', 'hamsters', false],
+  Hedgehog: ['hérisson', 'hérissons', false], Horse: ['cheval', 'chevaux', false], Iguana: ['iguane', 'iguanes', false],
+  Insect: ['insecte', 'insectes', false], Octopus: ['pieuvre', 'pieuvres', true], Otter: ['loutre', 'loutres', true],
+  Owl: ['hibou', 'hiboux', false],
+};
+const frenchAdjectives = {
+  Amazing: ['extraordinaires', 'extraordinaires'], Adorable: ['adorables', 'adorables'], Awesome: ['formidables', 'formidables'],
+  Accepted: ['acceptés', 'acceptées'], Beloved: ['aimés', 'aimées'], Beautiful: ['magnifiques', 'magnifiques'],
+  Brave: ['courageux', 'courageuses'], Bright: ['lumineux', 'lumineuses'], Cherished: ['chéris', 'chéries'],
+  Caring: ['attentionnés', 'attentionnées'], Compassionate: ['compatissants', 'compatissantes'], Dear: ['chers', 'chères'],
+  Deserving: ['méritants', 'méritantes'], Exceptional: ['exceptionnels', 'exceptionnelles'], Endearing: ['attachants', 'attachantes'],
+  Free: ['libres', 'libres'], Friendly: ['amicaux', 'amicales'], Gentle: ['doux', 'douces'], Glorious: ['magnifiques', 'magnifiques'],
+  Good: ['bons', 'bonnes'], Happy: ['heureux', 'heureuses'], Honored: ['honorés', 'honorées'], Hopeful: ['pleins d’espoir', 'pleines d’espoir'],
+  Important: ['importants', 'importantes'], Incredible: ['incroyables', 'incroyables'], Irreplaceable: ['irremplaçables', 'irremplaçables'],
+  Outstanding: ['remarquables', 'remarquables'], Openhearted: ['généreux', 'généreuses'],
+};
+const frenchNouns = {
+  Affection: 'de l’affection', Appreciation: 'de la reconnaissance', Care: 'des soins', Compassion: 'de la compassion',
+  Dignity: 'de la dignité', Empathy: 'de l’empathie', Friendship: 'de l’amitié', Freedom: 'de la liberté',
+  Gentleness: 'de la douceur', Goodness: 'de la bonté', Hope: 'de l’espoir', Honor: 'de l’honneur',
+  Inclusion: 'de l’inclusion', Individuality: 'de l’individualité', Kindness: 'de la bienveillance',
+  Love: 'de l’amour', Openness: 'de l’ouverture', Respect: 'du respect', Shelter: 'un refuge',
+};
+const frenchHaveNouns = {
+  Agency: 'la liberté d’agir', Belonging: 'leur place parmi nous', Care: 'besoin de soins', Dignity: 'de la dignité',
+  Empathy: 'de l’empathie', Freedom: 'la liberté', Goodness: 'de la bonté', Homes: 'un foyer',
+  Individuality: 'une individualité propre', Options: 'des choix',
+};
+const frenchVerbs = {
+  Adapt: 's’adapter', Bloom: 's’épanouir', Care: 'prendre soin les uns des autres', Dream: 'rêver',
+  Explore: 'explorer', Flourish: 's’épanouir', Grow: 'grandir', Heal: 'guérir', Imagine: 'imaginer', Outshine: 'rayonner',
+};
+
+function animalInFrench(animal, plural = false) {
+  const translation = frenchAnimals[animal];
+  return translation ? translation[plural ? 1 : 0] : 'animal';
+}
+
+function translatePhraseToFrench(patternIndex, selectedWords, punctuation) {
+  const animalWord = selectedWords.find((item) => item.animal);
+  const animal = animalWord?.animal;
+  const animals = animal ? animalInFrench(animal, true) : 'animaux';
+  const adjective = (text, feminine = false) => frenchAdjectives[text]?.[feminine ? 1 : 0] || text.toLowerCase();
+  const noun = (text) => frenchNouns[text] || text.toLowerCase();
+  const text = selectedWords.map((item) => item.text);
+
+  const phrases = [
+    () => `Les ${animals} sont ${adjective(text[3], frenchAnimals[animal]?.[2])}`,
+    () => `Les ${animals} peuvent ${frenchVerbs[text[3]] || 'vivre'}`,
+    () => `Les ${animals} méritent ${noun(text[3])}`,
+    () => `Les ${animals} ont ${frenchHaveNouns[text[3]] || noun(text[3])}`,
+    () => `Soyons ${adjective(text[1])} et ${adjective(text[3])}`,
+    () => `Restons ${adjective(text[1])} auprès des ${animals}`,
+    () => `Cultivons ${noun(text[1])} et ${noun(text[3])}`,
+    () => 'Prenons soin de tous les animaux',
+    () => 'Faisons le bien et aidons les animaux',
+    () => 'Offrons aux animaux toute notre bienveillance',
+    () => `Aidons chaque ${animalInFrench(animal)} à grandir`,
+    () => 'Incluons toujours tous les animaux',
+    () => `Offrons nos soins à chaque ${animalInFrench(animal)}`,
+  ];
+
+  return `${phrases[patternIndex]?.() || 'Chaque animal mérite notre bienveillance'}${punctuation}`;
+}
+
 function randomItem(items) {
   return items[Math.floor(Math.random() * items.length)];
 }
 
 function generatePhrase(code) {
-  const candidates = phrasePatterns.map((pattern) => {
+  const candidates = phrasePatterns.map((pattern, patternIndex) => {
     const matchingSlots = pattern.slots.map((bank, index) => bank.filter((item) => item.text[0].toUpperCase() === code[index]));
     const matchCount = matchingSlots.filter((slot) => slot.length > 0).length;
-    return { ...pattern, matchingSlots, matchCount };
+    return { ...pattern, patternIndex, matchingSlots, matchCount };
   });
   const bestMatchCount = Math.max(...candidates.map((pattern) => pattern.matchCount));
   const bestPatterns = candidates.filter((pattern) => pattern.matchCount === bestMatchCount);
@@ -127,9 +201,11 @@ function generatePhrase(code) {
     : bank));
   const animal = selectedWords.find((item) => item.animal);
   const phrase = selectedWords.map((item) => item.text).join(' ') + pattern.punctuation;
+  const frenchPhrase = translatePhraseToFrench(pattern.patternIndex, selectedWords, pattern.punctuation);
 
   return {
     phrase,
+    frenchPhrase,
     animal: animal?.animal || 'Kindness',
     emoji: animal?.emoji || '💚',
     note: animal ? `A little kindness for ${animal.animal.toLowerCase()} and every creature.` : 'A little kindness can make a world of difference.',
@@ -142,6 +218,7 @@ const elements = {
   code: document.querySelector('#code'),
   badge: document.querySelector('#animal-badge'),
   phrase: document.querySelector('#phrase'),
+  originalPhrase: document.querySelector('#original-phrase'),
   note: document.querySelector('#phrase-note'),
   kicker: document.querySelector('#phrase-kicker'),
   suggestion: document.querySelector('#suggestion-card'),
@@ -300,18 +377,22 @@ function renderTime(force = false) {
   if (entry) {
     elements.badge.textContent = entry.emoji;
     elements.badge.setAttribute('aria-label', language === 'fr' ? `Animal : ${entry.animal}` : entry.animal);
-    elements.phrase.textContent = language === 'fr' ? 'Chaque animal mérite notre bienveillance.' : entry.phrase;
+    elements.phrase.textContent = language === 'fr' ? entry.frenchPhrase : entry.phrase;
+    elements.originalPhrase.textContent = entry.phrase;
+    elements.originalPhrase.hidden = language !== 'fr';
     elements.note.textContent = language === 'fr'
-      ? `Un peu de douceur pour ${entry.animal.toLowerCase()} et tous les animaux.`
+      ? `Un peu de douceur pour les ${animalInFrench(entry.animal, true)} et tous les animaux.`
       : entry.note;
     elements.kicker.textContent = language === 'fr'
-      ? `UNE PENSÉE BIENVEILLANTE POUR CETTE MINUTE · ${entry.animal.toUpperCase()}`
+      ? `UNE PENSÉE BIENVEILLANTE POUR CETTE MINUTE · ${animalInFrench(entry.animal, true).toUpperCase()}`
       : `A KIND THOUGHT FOR THIS MINUTE · ${entry.animal.toUpperCase()}`;
     elements.suggestion.hidden = true;
   } else {
     elements.badge.textContent = '💚';
     elements.badge.setAttribute('aria-label', language === 'fr' ? 'Une pensée bienveillante' : 'A kind thought');
     elements.phrase.textContent = language === 'fr' ? 'Chaque être vivant mérite notre bienveillance.' : 'Every creature deserves kindness.';
+    elements.originalPhrase.textContent = '';
+    elements.originalPhrase.hidden = true;
     elements.note.textContent = language === 'fr' ? 'Aidez-nous à trouver une phrase pour cette heure.' : 'Help us find a phrase for this time.';
     elements.kicker.textContent = language === 'fr' ? 'UNE PENSÉE BIENVEILLANTE POUR CETTE MINUTE' : 'A KIND THOUGHT FOR THIS MINUTE';
     elements.suggestion.hidden = false;

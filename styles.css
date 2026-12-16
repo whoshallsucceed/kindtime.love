@@ -85,6 +85,7 @@ h1 span { color: #738454; }
 .phrase-highlight { display: flex; align-items: center; justify-content: center; gap: clamp(18px, 4vw, 48px); width: 100%; max-width: 100%; margin: 0; padding: clamp(28px, 5vw, 56px) clamp(22px, 5vw, 64px); border: 1px solid #dce4d1; border-radius: 20px; background: linear-gradient(138deg, #f3f5e9 0%, #eaf0df 52%, #f7f7ee 100%); box-shadow: 0 20px 55px rgba(63, 83, 52, .11), inset 0 1px rgba(255,255,255,.85); }
 .animal-badge { flex: 0 0 clamp(76px, 12vw, 132px); width: clamp(76px, 12vw, 132px); display: grid; place-items: center; border: 0; border-radius: 0; background: transparent; font-size: clamp(42px, 7vw, 76px); }
 .phrase-highlight .phrase { max-width: 900px; margin: 0; text-align: left; }
+.original-phrase { margin: 12px 0 0; color: #788268; font-size: clamp(12px, 1.5vw, 16px); line-height: 1.5; text-align: center; font-style: italic; }
 .phrase-kicker { margin: 0 0 13px; color: #879173; font-size: 8px; font-weight: 700; letter-spacing: .18em; }
 .phrase { margin: 0; color: #2d4736; font-family: 'Luciole', sans-serif; font-size: clamp(40px, 7vw, 78px); font-weight: 800; line-height: 1.06; letter-spacing: -3px; text-wrap: balance; }
 .phrase-note { margin: 12px 0 0; color: #929488; font-size: 11px; line-height: 1.55; }
