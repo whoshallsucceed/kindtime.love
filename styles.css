@@ -151,6 +151,18 @@ h1 span { color: #738454; }
 .mailto-link { display: block; margin: 13px 0 0; color: #596d45; text-align: center; font-size: 11px; font-weight: 700; text-decoration: none; }
 .mailto-link:hover { text-decoration: underline; }
 .privacy-note { margin: 13px 0 0; color: #a0a196; text-align: center; font-size: 9px; }
+.share-dialog { width: min(100% - 32px, 560px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.share-dialog .dialog-form { padding: 28px; }
+.share-preview-wrap { display: grid; place-items: center; overflow: hidden; margin: 0 0 18px; border: 1px solid #e6e8de; border-radius: 8px; background: #f3f5e9; }
+.share-preview { display: block; width: auto; max-width: 100%; max-height: min(28vh, 240px); object-fit: contain; }
+.share-fields { display: grid; gap: 7px; }
+.share-fields .field-label { margin: 3px 0 0; }
+.share-fields input, .share-fields textarea { display: block; width: 100%; min-height: 37px; padding: 9px 10px; resize: vertical; border: 1px solid #e7e7dd; border-radius: 5px; outline: none; background: #fff; color: var(--ink); font-size: 11px; line-height: 1.5; }
+.share-fields input:focus, .share-fields textarea:focus { border-color: #a8b38f; box-shadow: 0 0 0 3px rgba(168, 179, 143, .16); }
+.share-actions, .social-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 13px; }
+.share-actions button { min-height: 37px; padding: 0 12px; border-radius: 5px; font-size: 10px; font-weight: 700; }
+.social-link { display: inline-flex; min-height: 34px; align-items: center; justify-content: center; padding: 0 11px; border: 1px solid #e3e5d9; border-radius: 5px; background: #fffefa; color: #596d45; font-size: 10px; font-weight: 700; text-decoration: none; }
+.social-link:hover { border-color: #c9d1bb; background: #f5f6ee; }
 .toast { position: fixed; z-index: 5; left: 50%; bottom: 24px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; padding: 10px 15px; border-radius: 6px; background: #34483a; color: white; font-size: 11px; box-shadow: 0 6px 20px rgba(25, 38, 29, .2); transition: opacity .2s, transform .2s; }
 .toast.visible { transform: translate(-50%, 0); opacity: 1; }
 [hidden] { display: none !important; }

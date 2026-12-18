@@ -262,7 +262,13 @@ const translations = {
     '#phrase-note': 'The clock is full of lovely possibilities.',
     '#local-time-label': ' YOUR LOCAL TIME', '.format-label': '24-HOUR CLOCK',
     '#code-label': "TODAY'S LETTER CODE", '#kindness-tagline': 'More kindness, one minute at a time',
-    '#copy-label': 'Copy phrase', '#suggest-title': 'Got a kind idea for',
+    '#copy-label': 'Share this display', '#share-dialog-eyebrow': 'SHARE A LITTLE KINDNESS',
+    '#share-dialog-title': 'Your share is ready',
+    '#share-dialog-intro': 'Download the image, then choose a network. The image alt text, link, and suggested post text are ready to copy.',
+    '#share-alt-label': 'Image alt text', '#share-link-label': 'Link', '#share-text-label': 'Post text',
+    '#download-share-image': 'Download image', '#native-share-image': 'Share image…', '#copy-share-details': 'Copy text & link',
+    '#share-note': 'Instagram and Mastodon don’t support prefilled posts on the web. Download the image and copy your text to share there.',
+    '#suggest-title': 'Got a kind idea for',
     '.suggestion-content p': 'Help us make the dictionary a little more lovely. Share an animal phrase for this code.',
     '#suggest-label': 'Suggest a phrase', '.explainer p': 'We turn each digit on the 24-hour clock into a letter: <strong>1 = A, 2 = B … 9 = I</strong> (and <strong>0 = O</strong>). So <strong>13:12</strong> becomes <strong>ACAB</strong> — All Cats Are Beautiful.',
     '.support-copy .eyebrow': 'KEEP KIND PROJECTS GROWING', '#support-title': 'Support my work',
@@ -271,7 +277,7 @@ const translations = {
     '.support-once strong': 'Make a one-time contribution', '.support-once small': 'Leave a tip with Ko-fi',
     '.support-note': 'These contributions support my independent work; they are not charitable donations and aren’t tax-deductible.',
     '#resource-link': 'Explore <a href="https://antispecis.me" target="_blank" rel="noopener noreferrer" data-goatcounter-click="antispecis-resource">antispecis.me</a>, a French-language website with resources to learn, read, study, and train on antispeciesism and related topics.',
-    '#analytics-note': 'Analytics notice: This site uses self-hosted GoatCounter to count visits and selected interactions (language changes, phrase copies, opening the suggestion form, and clicks to antispecis.me). Form text and email addresses are not sent to analytics.',
+    '#analytics-note': 'Analytics notice: This site uses self-hosted GoatCounter to count visits and selected interactions (language changes, preparing a share, opening the suggestion form, and clicks to antispecis.me). Share text, form text, and email addresses are not sent to analytics.',
     '.footer > span:first-child': 'Made with care for every kind of creature.',
     '.footer-right': 'A tiny project for a kinder world ♡',
     '.font-credit': 'We use inclusive, accessible typefaces like <a href="https://luciole-vision.com/en/index.html" target="_blank" rel="noopener noreferrer">Luciole</a> out of kindness and respect for everyone. Created by Laurent Bourcellier &amp; Jonathan Perez.',
@@ -296,7 +302,13 @@ const translations = {
     '#phrase-note': 'Chaque minute ouvre de belles possibilités.',
     '#local-time-label': ' VOTRE HEURE LOCALE', '.format-label': 'FORMAT 24 HEURES',
     '#code-label': 'LE CODE LETTRES DE LA MINUTE', '#kindness-tagline': 'Un peu plus de douceur, chaque minute',
-    '#copy-label': 'Copier la phrase', '#suggest-title': 'Une idée bienveillante pour',
+    '#copy-label': 'Partager cette minute', '#share-dialog-eyebrow': 'PARTAGEONS UN PEU DE DOUCEUR',
+    '#share-dialog-title': 'Votre partage est prêt',
+    '#share-dialog-intro': 'Téléchargez l’image, puis choisissez un réseau. Le texte alternatif, le lien et le texte de publication sont prêts à copier.',
+    '#share-alt-label': 'Texte alternatif de l’image', '#share-link-label': 'Lien', '#share-text-label': 'Texte de publication',
+    '#download-share-image': 'Télécharger l’image', '#native-share-image': 'Partager l’image…', '#copy-share-details': 'Copier le texte et le lien',
+    '#share-note': 'Instagram et Mastodon ne permettent pas de préremplir une publication sur le Web. Téléchargez l’image et copiez votre texte pour la partager.',
+    '#suggest-title': 'Une idée bienveillante pour',
     '.suggestion-content p': 'Aidez-nous à enrichir notre répertoire. Proposez une phrase animalière pour ce code.',
     '#suggest-label': 'Proposer une phrase', '.explainer p': 'Chaque chiffre de l’horloge sur 24 heures devient une lettre : <strong>1 = A, 2 = B … 9 = I</strong> (et <strong>0 = O</strong>). Ainsi, <strong>13:12</strong> devient <strong>ACAB</strong> — « All Cats Are Beautiful » (Tous les chats sont magnifiques). La construction des phrases en français ne suit pas strictement ce principe : il fonctionne uniquement en anglais.',
     '.support-copy .eyebrow': 'FAITES GRANDIR LES PROJETS BIENVEILLANTS', '#support-title': 'Soutenir mon travail',
@@ -305,7 +317,7 @@ const translations = {
     '.support-once strong': 'Faire un don ponctuel', '.support-once small': 'Offrir un pourboire avec Ko-fi',
     '.support-note': 'Ces contributions soutiennent mon travail indépendant ; ce ne sont pas des dons à une œuvre caritative et elles ne sont pas déductibles des impôts.',
     '#resource-link': 'Découvrez <a href="https://antispecis.me" target="_blank" rel="noopener noreferrer" data-goatcounter-click="antispecis-resource">antispecis.me</a>, un site francophone proposant des ressources pour se former, s’informer, apprendre, lire et approfondir l’antispécisme et les sujets associés.',
-    '#analytics-note': 'Information sur les statistiques : ce site utilise GoatCounter, auto-hébergé, pour compter les visites et certaines interactions (changement de langue, copie d’une phrase, ouverture du formulaire de suggestion et clic vers antispecis.me). Le texte saisi et les adresses e-mail ne sont pas transmis aux statistiques.',
+    '#analytics-note': 'Information sur les statistiques : ce site utilise GoatCounter, auto-hébergé, pour compter les visites et certaines interactions (changement de langue, préparation d’un partage, ouverture du formulaire de suggestion et clic vers antispecis.me). Les textes partagés, le texte saisi et les adresses e-mail ne sont pas transmis aux statistiques.',
     '.footer > span:first-child': 'Créé avec soin pour tous les êtres vivants.',
     '.footer-right': 'Un petit projet pour un monde plus doux ♡',
     '.font-credit': 'Par bienveillance et respect pour toutes et tous, nous choisissons des polices inclusives et accessibles comme <a href="https://luciole-vision.com/fr/index.html" target="_blank" rel="noopener noreferrer">Luciole</a>, créée par Laurent Bourcellier et Jonathan Perez.',
@@ -344,7 +356,12 @@ function applyLanguage() {
   }
   document.querySelector('#phrase-input').placeholder = language === 'fr' ? 'ex. Tous les lapins sont formidables' : 'e.g. All Rabbits Are Brilliant';
   document.querySelector('#email-input').placeholder = language === 'fr' ? 'vous@exemple.fr' : 'you@example.com';
-  document.querySelector('#share-button').setAttribute('aria-label', language === 'fr' ? 'Copier cette phrase' : 'Copy this phrase');
+  document.querySelector('#share-button').setAttribute('aria-label', language === 'fr' ? 'Partager cette minute' : 'Share this display');
+  document.querySelector('#share-dialog-close').setAttribute('aria-label', language === 'fr' ? 'Fermer' : 'Close');
+  document.querySelector('#share-instagram').setAttribute('aria-label', language === 'fr' ? 'Ouvrir Instagram' : 'Open Instagram');
+  document.querySelector('#share-twitter').setAttribute('aria-label', language === 'fr' ? 'Partager sur Twitter / X' : 'Share on Twitter / X');
+  document.querySelector('#share-bluesky').setAttribute('aria-label', language === 'fr' ? 'Partager sur Bluesky' : 'Share on Bluesky');
+  document.querySelector('#share-mastodon').setAttribute('aria-label', language === 'fr' ? 'Partager sur Mastodon' : 'Share on Mastodon');
   if (lastMinute) renderTime(true);
 }
 
@@ -410,20 +427,155 @@ function showToast(message) {
   toastTimer = setTimeout(() => elements.toast.classList.remove('visible'), 2400);
 }
 
-document.querySelector('#share-button').addEventListener('click', async () => {
-  window.goatcounter?.count?.({ path: 'event/copy-phrase', title: 'Copied phrase', event: true });
-  const text = `${elements.phrase.textContent} — ${elements.clock.textContent} (${elements.code.textContent}), Kind Time`;
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast(language === 'fr' ? 'Phrase copiée ✦' : 'Phrase copied to clipboard ✦');
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(elements.phrase);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    showToast(language === 'fr' ? 'Sélectionnez puis copiez votre pensée' : 'Select and copy your kind thought');
+const shareDialog = document.querySelector('#share-dialog');
+const sharePreview = document.querySelector('#share-preview');
+let shareImageBlob;
+let shareImageName = 'kind-time.png';
+
+function makeShareImage() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1080;
+  const context = canvas.getContext('2d');
+  const phrase = elements.phrase.textContent.trim();
+  const time = elements.clock.textContent;
+  const code = elements.code.textContent;
+  const emoji = elements.badge.textContent;
+  const title = language === 'fr' ? 'UNE MINUTE PLUS DOUCE' : 'A KIND THOUGHT FOR THIS MINUTE';
+
+  const gradient = context.createLinearGradient(0, 0, 1200, 630);
+  gradient.addColorStop(0, '#f3f5e9');
+  gradient.addColorStop(0.55, '#eaf0df');
+  gradient.addColorStop(1, '#f7f7ee');
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.strokeStyle = '#dce4d1';
+  context.lineWidth = 3;
+  context.strokeRect(24, 24, 1032, 1032);
+
+  context.textAlign = 'left';
+  context.fillStyle = '#778d5d';
+  context.font = '700 22px Luciole, sans-serif';
+  context.fillText(`✳ ${language === 'fr' ? 'heure tendre' : 'kind time'}`, 76, 104);
+  context.textAlign = 'right';
+  context.fillStyle = '#879173';
+  context.font = '700 17px Luciole, sans-serif';
+  context.fillText(title, 1004, 104);
+  context.textAlign = 'center';
+  context.font = '72px sans-serif';
+  context.fillText(emoji, 540, 385);
+
+  context.fillStyle = '#2d4736';
+  context.font = '700 72px Luciole, sans-serif';
+  const words = phrase.split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const nextWord of words) {
+    const candidate = line ? `${line} ${nextWord}` : nextWord;
+    if (context.measureText(candidate).width > 920 && line) {
+      lines.push(line);
+      line = nextWord;
+    } else line = candidate;
   }
+  if (line) lines.push(line);
+  const lineHeight = 84;
+  const firstLineY = 635 - ((lines.length - 1) * lineHeight) / 2;
+  lines.slice(0, 3).forEach((text, index) => context.fillText(text, 540, firstLineY + index * lineHeight, 900));
+
+  context.fillStyle = '#788268';
+  context.font = '700 24px Luciole, sans-serif';
+  context.fillText(`${time}  ·  ${code}`, 540, 825);
+  context.textAlign = 'center';
+  context.fillStyle = '#929488';
+  context.font = '20px Luciole, sans-serif';
+  context.fillText(language === 'fr' ? 'minutedouce.org' : 'kindtime.love', 540, 890);
+
+  return new Promise((resolve, reject) => canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Image could not be generated')), 'image/png'));
+}
+
+function getShareUrl() {
+  const url = new URL(window.location.href);
+  url.hash = '';
+  url.search = '';
+  return url.href;
+}
+
+function setSocialShareLinks(text, url) {
+  const post = `${text}\n${url}`;
+  document.querySelector('#share-twitter').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+  document.querySelector('#share-bluesky').href = `https://bsky.app/intent/compose?text=${encodeURIComponent(post)}`;
+  document.querySelector('#share-mastodon').href = `https://mastodon.social/share?text=${encodeURIComponent(post)}`;
+}
+
+document.querySelector('#share-button').addEventListener('click', async () => {
+  window.goatcounter?.count?.({ path: 'event/share-display', title: 'Prepared display for sharing', event: true });
+  const shareUrl = getShareUrl();
+  const phrase = elements.phrase.textContent.trim();
+  const time = elements.clock.textContent;
+  const code = elements.code.textContent;
+  const shareText = language === 'fr'
+    ? `${phrase} — ${time} (${code}). Un peu de douceur, chaque minute. #HeureTendre`
+    : `${phrase} — ${time} (${code}). A little kindness, every minute. #KindTime`;
+  const altText = language === 'fr'
+    ? `Image Heure tendre : ${phrase} Illustration vert sauge avec ${elements.badge.textContent}, l’heure ${time} et le code ${code}.`
+    : `Kind Time image: ${phrase} Sage-green design with ${elements.badge.textContent}, the time ${time}, and code ${code}.`;
+
+  try {
+    await document.fonts.ready;
+    shareImageBlob = await makeShareImage();
+    shareImageName = `${language === 'fr' ? 'heure-tendre' : 'kind-time'}-${time.replace(':', '')}.png`;
+    if (sharePreview.dataset.url) URL.revokeObjectURL(sharePreview.dataset.url);
+    const imageUrl = URL.createObjectURL(shareImageBlob);
+    sharePreview.src = imageUrl;
+    sharePreview.dataset.url = imageUrl;
+    sharePreview.alt = altText;
+    document.querySelector('#share-alt-text').value = altText;
+    document.querySelector('#share-url').value = shareUrl;
+    document.querySelector('#share-post-text').value = shareText;
+    setSocialShareLinks(shareText, shareUrl);
+    const nativeShare = document.querySelector('#native-share-image');
+    nativeShare.hidden = !(navigator.canShare && navigator.canShare({ files: [new File([shareImageBlob], shareImageName, { type: 'image/png' })] }));
+    shareDialog.showModal();
+  } catch {
+    showToast(language === 'fr' ? 'Impossible de créer l’image. Réessayez.' : 'Could not create the image. Please try again.');
+  }
+});
+
+document.querySelector('#download-share-image').addEventListener('click', () => {
+  if (!shareImageBlob) return;
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(shareImageBlob);
+  link.download = shareImageName;
+  link.click();
+  URL.revokeObjectURL(link.href);
+  showToast(language === 'fr' ? 'Image téléchargée ✦' : 'Image downloaded ✦');
+});
+
+document.querySelector('#copy-share-details').addEventListener('click', async () => {
+  const details = `${document.querySelector('#share-post-text').value}\n${document.querySelector('#share-url').value}\n\n${language === 'fr' ? 'Texte alternatif de l’image :' : 'Image alt text:'} ${document.querySelector('#share-alt-text').value}`;
+  try {
+    await navigator.clipboard.writeText(details);
+    showToast(language === 'fr' ? 'Texte, lien et description copiés ✦' : 'Text, link, and alt text copied ✦');
+  } catch {
+    document.querySelector('#share-post-text').focus();
+    document.querySelector('#share-post-text').select();
+    showToast(language === 'fr' ? 'Copiez le texte sélectionné' : 'Copy the selected text');
+  }
+});
+
+document.querySelector('#native-share-image').addEventListener('click', async () => {
+  if (!shareImageBlob) return;
+  const file = new File([shareImageBlob], shareImageName, { type: 'image/png' });
+  try {
+    await navigator.share({ files: [file], title: language === 'fr' ? 'Heure tendre' : 'Kind Time', text: document.querySelector('#share-post-text').value, url: document.querySelector('#share-url').value });
+  } catch (error) {
+    if (error.name !== 'AbortError') showToast(language === 'fr' ? 'Le partage a échoué' : 'Sharing failed');
+  }
+});
+
+document.querySelector('#share-dialog-close').addEventListener('click', () => shareDialog.close());
+shareDialog.addEventListener('click', (event) => {
+  if (event.target === shareDialog) shareDialog.close();
 });
 
 function openSuggestionDialog() {
